@@ -35,7 +35,14 @@ const experiences = [
 ];
 ---
 
-<section id="experience" class="scroll-mt-12 py-16 md:py-24 bg-white/5 dark:bg-black/20" aria-labelledby="exp-title">
+<section id="experience" class="scroll-mt-12 py-16 md:py-24 overflow-hidden" aria-labelledby="exp-title">
+  {["left", "right"].map(side => (
+    <svg aria-hidden="true" class={`contours ${side}`} viewBox="0 0 400 800" fill="none" stroke="currentColor">
+      {Array.from({ length: 22 }, (_, i) => (
+        <path d={`M-20 ${20 + i * 12} C${160 - i * 6} 140 ${30 - i * 8} 240 ${260 - i * 9} ${310 + i * 3} S${305 - i * 12} ${590 - i * 6} ${180 - i * 8} ${610 - i * 5} S90 ${765 - i * 11} -20 ${790 - i * 12}`} />
+      ))}
+    </svg>
+  ))}
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
     <h2 id="exp-title" class="text-center text-4xl md:text-6xl font-black tracking-tighter mb-14 md:mb-20">
       Mi <span class="accent">recorrido.</span>
@@ -90,6 +97,21 @@ const experiences = [
 </section>
 
 <style>
+  .contours {
+    position: absolute;
+    z-index: -1;
+    width: clamp(16rem, 32vw, 36rem);
+    pointer-events: none;
+    opacity: .38;
+    mask-image: linear-gradient(to right, black 20%, transparent);
+  }
+  .contours.left { left: -9%; top: 3%; color: #5EC8CA; }
+  .contours.right { right: -9%; bottom: 3%; scale: -1; color: #F6846B; }
+  @media (max-width: 64rem) {
+    .contours { opacity: .19; }
+    .contours.left { left: -9rem; }
+    .contours.right { right: -9rem; }
+  }
   #experience {
     --accent: #5EC8CA;
     --rail: 2.75rem;

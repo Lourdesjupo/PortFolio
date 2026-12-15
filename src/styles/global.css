@@ -50,6 +50,100 @@
     }
 }
 
+/* La textura queda detrás del contenido. Las luces se desvanecen en los bordes. */
+main {
+    --aqua: #5ec8ca;
+    --coral: #f6846b;
+    --dots: color-mix(in srgb, var(--color-light-text) 24%, transparent);
+    --light-opacity: .32;
+    isolation: isolate;
+    position: relative;
+}
+
+.dark main {
+    --dots: #5ec8ca66;
+    --light-opacity: .23;
+}
+
+/* Más contraste para los acentos pastel sobre las luces del tema claro. */
+html:not(.dark) main > section:not(#experience) :is(h1, h2, h3) > span {
+    filter: brightness(.63);
+}
+
+@media (max-width: 40rem) {
+    main { --light-opacity: .24; }
+    :is(#hero, #skills)::after { opacity: .6; }
+}
+
+main::before,
+main > section::before,
+:is(#hero, #skills)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+main::before {
+    background: url("../assets/grain.svg") repeat;
+    opacity: .075;
+}
+
+main > section {
+    position: relative;
+    isolation: isolate;
+}
+
+main > section::before {
+    opacity: var(--light-opacity);
+    background: var(--lights, none);
+}
+
+#hero {
+    --lights:
+        radial-gradient(ellipse 52% 55% at 15% 34%, var(--aqua), transparent),
+        radial-gradient(ellipse 48% 48% at 90% 51%, var(--coral), transparent);
+}
+
+:is(#hero, #skills)::after {
+    background: radial-gradient(circle, var(--dots) 1px, transparent 1.4px) center / 22px 22px;
+    mask-image: radial-gradient(ellipse 48% 48% at 6% 38%, black, transparent),
+                radial-gradient(ellipse 44% 42% at 98% 56%, black, transparent);
+}
+
+#about {
+    --lights: radial-gradient(ellipse 65% 49% at 0% 50%, var(--coral), transparent);
+}
+
+#skills {
+    --lights: radial-gradient(ellipse 70% 50% at 78% 50%, var(--aqua), transparent);
+}
+
+#projects::before {
+    background: radial-gradient(ellipse 60% 36% at 0 40%, var(--aqua), transparent),
+                radial-gradient(ellipse 48% 28% at 100% 70%, var(--coral), transparent);
+    opacity: .08;
+}
+
+#contact {
+    --lights:
+        radial-gradient(ellipse 65% 85% at 10% 100%, var(--coral), transparent),
+        radial-gradient(ellipse 70% 90% at 95% 95%, var(--aqua), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :is(#hero, #contact)::before {
+        inset: -6%;
+        animation: ambient-drift 24s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambient-drift {
+        from { transform: translate(-4%, -2%); }
+        to { transform: translate(4%, 2%); }
+    }
+}
+
 .glass {
     /* Default: Light Mode Glass */
     @apply bg-black/5 backdrop-blur-xl border border-black/10;
