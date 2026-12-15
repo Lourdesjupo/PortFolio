@@ -1,19 +1,18 @@
 ---
-import { Image } from 'astro:assets';
-import logo_ljp from '../assets/logo_ljp.png';
 import ThemeToggle from './ThemeToggle.astro';
 import MenuIcon from '../icons/MenuIcon.astro';
-import CloseIcon from '../icons/CloseIcon.astro';
 ---
 
-<header class='fixed top-0 left-0 right-0 z-50 px-6 py-4'>
+<header class='fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 py-4'>
   <div
-    class='max-w-7xl mx-auto flex justify-between items-center glass rounded-2xl px-6 py-3 border border-white/10 dark:border-white/10 shadow-2xl relative overflow-visible'
+    class='max-w-7xl mx-auto flex justify-between items-center glass rounded-2xl px-3 sm:px-6 py-3 border border-white/10 dark:border-white/10 shadow-2xl relative overflow-visible'
   >
     <!-- Logo area -->
     <a href='/' class='flex items-center gap-3 group'>
       <span class='text-xl font-black tracking-tighter gradient-text'>LJP.</span>
+    </a>
 
+    <div class='flex items-center gap-3 sm:gap-5 lg:gap-8'>
       <!-- Desktop Menu -->
       <nav class='hidden lg:flex items-center gap-8'>
         <a
@@ -32,14 +31,24 @@ import CloseIcon from '../icons/CloseIcon.astro';
           >Contacto</a
         >
 
-        <div class='w-px h-6 bg-black/10 dark:bg-white/10 mx-2'></div>
-
-        <ThemeToggle />
       </nav>
 
-      <!-- Mobile Button -->
-      <div class='flex items-center gap-4 lg:hidden'>
+      <a
+        href='/Lourdes_Juarez.pdf'
+        download
+        aria-label='Descargar CV en PDF'
+        class='inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#F6846B] px-3 lg:px-5 text-sm font-bold text-light-text hover:brightness-105 motion-safe:transition motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-text dark:focus-visible:outline-white'
+      >
+        <svg aria-hidden='true' class='size-4' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>
+          <path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3' />
+        </svg>
+        <span><span class='hidden lg:inline'>Descargar </span>CV</span>
+      </a>
+      <div class='max-sm:[&>div>span]:hidden'>
         <ThemeToggle />
+      </div>
+
+      <!-- Mobile Button -->
         <button
           id='menu-trigger'
           class='lg:hidden p-3 bg-[var(--card-bg)] border-[3px] border-[var(--border-color)] rounded-full shadow-[2px_2px_0px_var(--shadow-color)] text-[var(--dark)] active:shadow-none active:translate-x-1 active:translate-y-1 transition-[transform,box-shadow,background-color] duration-100 pointer-events-auto'
@@ -47,7 +56,7 @@ import CloseIcon from '../icons/CloseIcon.astro';
         >
           <MenuIcon class='w-6 h-6' />
         </button>
-      </div>
+    </div>
 
       <!-- Mobile Menu Dropdown -->
       <div
@@ -72,7 +81,6 @@ import CloseIcon from '../icons/CloseIcon.astro';
           >
         </nav>
       </div>
-    </a>
   </div>
 
   <script is:inline>

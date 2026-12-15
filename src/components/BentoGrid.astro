@@ -1,5 +1,8 @@
 ---
 import { Image } from "astro:assets";
+import abb from "../assets/projects/abb.webp";
+import sodepaz from "../assets/projects/sodepaz.png";
+import wildcaressp from "../assets/projects/wildcaressp.jpg";
 import yosoysteam from "../assets/projects/yosoysteam.png";
 import qjubiloso from "../assets/projects/qjubiloso.png";
 import alexisnavas from "../assets/projects/alexis_navas.png";
@@ -8,13 +11,46 @@ import lliuree from "../assets/projects/lliuree.png";
 
 const projects = [
     {
+        title: "ABB Soluciones Comerciales",
+        desc: "Web para una empresa de ahorro energético de Castellón. Permite comparar servicios, solicitar un estudio gratuito y consultar dudas por WhatsApp.",
+        img: abb,
+        link: "https://abbsolucionescomerciales.com",
+        technologies: ["Astro"],
+        tags: ["Diseño web", "Formulario de presupuesto", "SEO local", "WhatsApp integrado"],
+        screenshot: true,
+        size: "sm",
+        grid: "md:col-span-1",
+    },
+    {
+        title: "SODePAZ",
+        desc: "Portal de una ONG de cooperación internacional que reúne sus noticias, una tienda de comercio justo y un espacio para realizar donaciones.",
+        img: sodepaz,
+        link: "https://sodepaz.org",
+        technologies: ["WordPress", "WooCommerce"],
+        tags: ["Diseño web", "Tienda online", "Blog de noticias", "Donaciones"],
+        screenshot: true,
+        size: "sm",
+        grid: "md:col-span-1",
+    },
+    {
+        title: "WildCares SP",
+        desc: "Web para una asociación de rescate de aves en Málaga. Explica cómo actuar al encontrar un ave herida y cómo colaborar mediante voluntariado o donaciones.",
+        img: wildcaressp,
+        link: "https://wildcaressp.org",
+        technologies: ["Angular"],
+        tags: ["Diseño web", "Landing page", "Donaciones", "Voluntariado"],
+        screenshot: true,
+        size: "sm",
+        grid: "md:col-span-1",
+    },
+    {
         title: "YoSoySteam",
         desc: "Desarrollo de una plataforma educativa orientada a fomentar la igualdad de género en el ámbito STEAM. Conecta a estudiantes con empresas para impulsar oportunidades laborales y facilitar la captación de talento.",
         img: yosoysteam,
         link: "https://yosoysteam.es",
-        tags: ["React", "sass", "Node.js", "Express.js", "PostgreSQL"],
+        technologies: ["React", "Sass", "Node.js", "Express.js", "PostgreSQL"],
+        tags: ["Desarrollo", "Backoffice", "UI/UX"],
         size: "lg",
-        color: "primary",
         grid: "md:col-span-2 md:row-span-2",
     },
     {
@@ -22,9 +58,9 @@ const projects = [
         desc: "Desarrollo de una página web para servicios de cuidados a domicilio dirigidos a personas mayores y dependientes, con un diseño intuitivo y accesible orientado a mejorar la experiencia de uso de mayores y familiares. ",
         img: qjubiloso,
         link: "https://qjubiloso.es",
-        tags: ["React", "css"],
+        technologies: ["Astro", "React", "CSS"],
+        tags: ["Diseño web", "Accesibilidad"],
         size: "sm",
-        color: "primary",
         grid: "md:col-span-1 md:row-span-1",
     },
     {
@@ -32,9 +68,9 @@ const projects = [
         desc: "Creación de un portfolio profesional para un experto perito judicial en arte y pericia caligráfica.",
         img: alexisnavas,
         link: "https://alexisnavas.com",
-        tags: ["html", "css"],
+        technologies: ["Astro", "HTML", "CSS"],
+        tags: ["Diseño web", "SEO"],
         size: "sm",
-        color: "primary",
         grid: "md:col-span-1 md:row-span-1",
     },
     {
@@ -42,9 +78,9 @@ const projects = [
         desc: "Agencia de desarrollo y diseño.",
         img: astracodelab,
         link: "https://astracodelab.com",
-        tags: ["astro", "sass"],
+        technologies: ["Astro", "Sass"],
+        tags: ["Diseño web", "Desarrollo web"],
         size: "sm",
-        color: "primary",
         grid: "md:col-span-1 md:row-span-1",
     },
     {
@@ -52,9 +88,9 @@ const projects = [
         desc: "Desarrollo web para un estudio de yoga y meditación, con un diseño limpio, armonioso y enfocado en transmitir calma y bienestar.",
         img: lliuree,
         link: "https://lliuree.com",
-        tags: ["Astro", "sass"],
+        technologies: ["Astro", "Sass"],
+        tags: ["Diseño web", "Branding"],
         size: "lg",
-        color: "primary",
         grid: "md:col-span-2 md:row-span-2",
         align: "right",
         bgColor: "#E7ECF2",
@@ -62,7 +98,7 @@ const projects = [
 ];
 ---
 
-<section id="projects" class="py-24">
+<section id="projects" class="py-24 overflow-x-clip">
     <header
         class="max-w-2xl mx-auto px-6 flex items-center gap-4 mb-16 reveal reveal-left"
     >
@@ -80,18 +116,18 @@ const projects = [
             {
                 projects.map((p, index) => (
                     <article
-                        class={`${p.grid} glass rounded-[2.5rem] p-8 relative overflow-hidden group flex flex-col reveal ${index % 2 === 0 ? "reveal-left" : "reveal-right"} stagger-${(index % 3) + 1}`}
+                        class={`${p.grid} glass rounded-[2.5rem] p-6 lg:p-8 relative overflow-hidden group flex flex-col reveal ${index % 2 === 0 ? "reveal-left" : "reveal-right"} stagger-${(index % 3) + 1}`}
                     >
                         <a
                             href={p.link}
                             target="_blank"
                             rel="noopener"
                             aria-label={`Ver ${p.title}`}
-                            class={`absolute top-6 ${p.align === "right" ? "right-6 lg:left-6 lg:right-auto" : "right-6"} z-20 p-3 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-black dark:text-white opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-${p.color} hover:border-${p.color} hover:text-white`}
+                            class="absolute inset-0 z-20 rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#5EC8CA]"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
-                                class="w-5 h-5"
+                                class="absolute top-4 right-4 size-10 p-2.5 rounded-full bg-light-text text-white shadow-md motion-safe:transition-transform group-hover:scale-110"
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="currentColor"
@@ -102,17 +138,18 @@ const projects = [
                         </a>
 
                         <figure
-                            class={`relative z-10 ${p.size === "sm" ? "mb-6 h-48" : "mb-0 rounded-2xl overflow-hidden transition-transform duration-700"}`}
+                            class={`relative z-10 ${p.screenshot ? "mb-6 aspect-[16/10] rounded-2xl overflow-hidden" : p.size === "sm" ? "mb-6 h-48" : "mb-0 rounded-2xl overflow-hidden transition-transform duration-700"}`}
                         >
                             <Image
                                 src={p.img}
+                                {...(p.screenshot && { width: 960, height: 600, fit: "cover", position: "top" })}
                                 alt={p.title}
-                                class={`${p.size === "sm" ? "object-contain scale-110 group-hover:scale-120" : "object-cover shadow-xl transform group-hover:scale-105"} w-full h-full transition-transform duration-700`}
+                                class={`${p.size === "sm" && !p.screenshot ? "object-contain scale-110 group-hover:scale-120" : "object-cover shadow-xl transform group-hover:scale-105"} w-full h-full transition-transform duration-700`}
                             />
                         </figure>
 
                         <header
-                            class={`relative z-10 mt-8 ${p.align === "right" ? "lg:text-right lg:items-end" : ""} flex flex-col mt-auto`}
+                            class={`relative z-10 ${p.align === "right" ? "lg:text-right lg:items-end" : ""} flex flex-col flex-1 ${p.size === "lg" ? "mt-8 justify-end" : ""}`}
                         >
                             <h3
                                 class={`${p.size === "lg" ? "text-3xl" : "text-xl"} font-black text-light-text dark:text-white mb-2`}
@@ -120,23 +157,27 @@ const projects = [
                                 {p.title}
                             </h3>
                             <p
-                                class={`${p.size === "lg" ? "text-base" : "text-sm"} text-justify text-light-text/60 dark:text-white/60 mb-4 max-w-md font-medium leading-relaxed`}
+                                class={`${p.size === "lg" ? "text-base" : "text-sm"} text-light-text/75 dark:text-white/75 mb-4 max-w-md font-medium leading-relaxed`}
                             >
                                 {p.desc}
                             </p>
-                            {p.tags && (
-                                <ul
-                                    class={`flex flex-wrap gap-2 ${p.align === "right" ? "lg:justify-end" : ""}`}
-                                >
-                                    {p.tags.map((tag) => (
-                                        <li
-                                            class={`px-3 py-1 bg-${p.color}/10 text-${p.color} text-[10px] font-bold rounded-lg border border-${p.color}/20 uppercase tracking-wider`}
-                                        >
-                                            {tag}
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
+                            <ul
+                                aria-label="Tecnologías y características"
+                                class={`flex flex-wrap gap-2 ${p.screenshot ? "mt-auto" : ""} ${p.align === "right" ? "lg:justify-end" : ""}`}
+                            >
+                                {[...p.technologies, ...p.tags].map((tag, index) => (
+                                    <li
+                                        class:list={[
+                                            "px-2.5 py-1 text-xs font-semibold rounded-lg border",
+                                            index < p.technologies.length
+                                                ? "bg-[#5EC8CA]/20 border-[#5EC8CA]/50 text-light-text dark:text-[#5EC8CA]"
+                                                : "border-light-text/15 text-light-text/75 dark:border-white/20 dark:text-white/75",
+                                        ]}
+                                    >
+                                        {tag}
+                                    </li>
+                                ))}
+                            </ul>
                         </header>
                     </article>
                 ))
